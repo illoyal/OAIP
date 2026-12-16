@@ -1,13 +1,12 @@
 #include <iostream>
 #include <cmath>
-#include <windows.h>
+#include <clocale>
 
 using namespace std;
 
 int main()
 {
-    SetConsoleOutputCP(CP_UTF8);
-    SetConsoleCP(CP_UTF8);
+    setlocale(LC_ALL, "Russian");
 
     double x_start, x_end, dx;
     cout << "Введите начальное значение x: ";
