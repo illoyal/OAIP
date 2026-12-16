@@ -1,12 +1,11 @@
 #include <iostream>
-#include <windows.h>
+#include <clocale>
 
 using namespace std;
 
 int main()
 {
-    SetConsoleOutputCP(CP_UTF8);
-    SetConsoleCP(CP_UTF8);
+    setlocale(LC_ALL, "Russian");
 
     for (int i = 1; i <= 5; i++)
     {
