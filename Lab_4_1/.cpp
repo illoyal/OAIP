@@ -1,12 +1,11 @@
 #include <iostream>
-#include <windows.h>
+#include <clocale>
 
 using namespace std;
 
 int main()
 {
-    SetConsoleOutputCP(CP_UTF8);
-    SetConsoleCP(CP_UTF8);
+    setlocale(LC_ALL, "Russian");
 
     double x, y;
     cout << "Введите координаты точки (x y): ";
