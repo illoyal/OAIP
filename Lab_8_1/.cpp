@@ -1,7 +1,7 @@
 #include <iostream>
 #include <cmath>
 #include <iomanip>
-#include <windows.h>
+#include <clocale>
 
 using namespace std;
 
@@ -65,8 +65,7 @@ double simpson(double a, double b, int n)
 
 int main()
 {
-    SetConsoleOutputCP(CP_UTF8);
-    SetConsoleCP(CP_UTF8);
+    setlocale(LC_ALL, "Russian");
 
     double a, b;
     int k;
