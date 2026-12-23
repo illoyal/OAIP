@@ -2,7 +2,7 @@
 #include <cstdlib>
 #include <ctime>
 #include <iomanip>
-#include <windows.h>
+#include <clocale>
 
 using namespace std;
 
@@ -40,8 +40,7 @@ int countNegEvenCols(double mat[5][6], int m, int n)
 
 int main()
 {
-    SetConsoleOutputCP(CP_UTF8);
-    SetConsoleCP(CP_UTF8);
+    setlocale(LC_ALL, "Russian");
     srand(time(0));
 
     int m, n;
