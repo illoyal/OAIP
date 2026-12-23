@@ -54,7 +54,7 @@ int main()
     flip(&n);
     cout << "1) После flip(&n) [указатель]: " << n << endl;
 
-    flip(n);
+    static_cast<void(*)(int&)>(flip)(n);
     cout << "2) После flip(n) [ссылка]:     " << n << endl;
 
     int reversed = flip(n + 0);
