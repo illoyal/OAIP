@@ -1,5 +1,5 @@
 #include <iostream>
-#include <clocale>
+#include <windows.h>
 
 using namespace std;
 
@@ -40,7 +40,8 @@ int flip(int N)
 
 int main()
 {
-    setlocale(LC_ALL, "Russian");
+    SetConsoleCP(65001);
+    SetConsoleOutputCP(65001);
 
     int n;
     cout << "Введите натуральное число N (например, 567321): ";
