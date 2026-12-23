@@ -3,7 +3,6 @@
 
 using namespace std;
 
-// 1 вариант: через указатель (изменяет само число)
 void flip(int* N)
 {
     int temp = *N;
@@ -16,7 +15,6 @@ void flip(int* N)
     *N = res;
 }
 
-// 2 вариант: через ссылку (изменяет само число)
 void flip(int& N)
 {
     int temp = N;
@@ -29,10 +27,9 @@ void flip(int& N)
     N = res;
 }
 
-// 3 вариант: по значению (используем long, чтобы избежать конфликта с int&)
-long flip(long N)
+int flip(int N)
 {
-    long res = 0;
+    int res = 0;
     while (N > 0)
     {
         res = res * 10 + N % 10;
@@ -47,20 +44,21 @@ int main()
 
     int n;
     cout << "Введите натуральное число N (например, 567321): ";
-    cin >> n;
+    if (!(cin >> n) || n <= 0)
+    {
+        cout << "Ошибка: нужно ввести положительное целое число!" << endl;
+        return 1;
+    }
 
-    // 1. Вызов варианта с указателем (передаем адрес &n)
     flip(&n);
-    cout << "После flip(&n) [указатель]: " << n << endl;
+    cout << "1) После flip(&n) [указатель]: " << n << endl;
 
-    // 2. Вызов варианта со ссылкой (передаем саму переменную n)
     flip(n);
-    cout << "После flip(n) [ссылка]:     " << n << endl;
+    cout << "2) После flip(n) [ссылка]:     " << n << endl;
 
-    // 3. Вызов варианта по значению (явно передаем тип long)
-    long reversed = flip((long)n);
-    cout << "Результат flip((long)n) [по значению]: " << reversed << endl;
-    cout << "Само число n не изменилось:            " << n << endl;
+    int reversed = flip(n + 0);
+    cout << "3) Результат flip(n + 0) [по значению]: " << reversed << endl;
+    cout << "   Исходное число n не изменилось:      " << n << endl;
 
     return 0;
 }
