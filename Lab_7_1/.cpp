@@ -6,7 +6,7 @@ using namespace std;
 int main()
 {
     SetConsoleCP(65001);
-SetConsoleOutputCP(65001);
+    SetConsoleOutputCP(65001);
 
     int k;
     cout << "Введите натуральное число k (k >= 1): ";
