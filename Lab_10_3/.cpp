@@ -5,13 +5,13 @@ using namespace std;
 
 void F(int N, int& First, int& Last)
 {
-    Last = N % 10; // Последняя цифра это остаток от деления на 10
+    Last = N % 10;
 
     while (N >= 10)
     {
-        N = N / 10; // Отбрасываем цифры справа пока не останется самая первая
+        N = N / 10;
     }
-    First = N; // Оставшаяся однозначная цифра и есть первая
+    First = N;
 }
 
 int main()
@@ -19,8 +19,12 @@ int main()
     setlocale(LC_ALL, "Russian");
 
     int n, firstDigit, lastDigit;
-    cout << "Введите натуральное число N: ";
-    cin >> n;
+    cout << "Введите натуральное число N (N > 0): ";
+    if (!(cin >> n) || n <= 0)
+    {
+        cout << "Ошибка: нужно ввести натуральное число больше 0!" << endl;
+        return 1;
+    }
 
     F(n, firstDigit, lastDigit);
 
