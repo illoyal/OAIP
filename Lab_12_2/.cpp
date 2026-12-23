@@ -1,14 +1,13 @@
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
-#include <windows.h>
+#include <clocale>
 
 using namespace std;
 
 int main()
 {
-    SetConsoleOutputCP(CP_UTF8);
-    SetConsoleCP(CP_UTF8);
+    setlocale(LC_ALL, "Russian");
     srand(time(0));
 
     int n;
