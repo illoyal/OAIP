@@ -7,21 +7,21 @@ int main()
 {
     setlocale(LC_ALL, "Russian");
 
-    for (int i = 1; i <= 5; i++)
+    for (int row = 1; row <= 5; row++)
     {
-        for (int j = 1; j <= 5; j++)
+        for (int col = 1; col <= 6; col++)
         {
-            if (j == 5)
+            if (col == 6)
             {
-                cout << "  5";
+                cout << "5";
             }
-            else if (j >= i)
+            else if (col == 5 || col < row)
             {
-                cout << j << " ";
+                cout << "  ";
             }
             else
             {
-                cout << "  ";
+                cout << col << " ";
             }
         }
         cout << endl;
