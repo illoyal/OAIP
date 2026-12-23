@@ -10,7 +10,11 @@ int main()
 
     double x;
     cout << "Введите значение x: ";
-    cin >> x;
+    if (!(cin >> x))
+    {
+        cout << "Ошибка: нужно ввести число!" << endl;
+        return 1;
+    }
 
     double fx = 3.5 - sin(4.0 * x);
     double sum = 0.0;
@@ -19,12 +23,12 @@ int main()
     do
     {
         n++;
-        sum = sum + 1.0 / n;
+        sum += 1.0 / n;
     } while (sum <= fx);
 
-    cout << "Значение f(x) = " << fx << endl;
-    cout << "Наименьшее n = " << n << endl;
-    cout << "Полученная сумма = " << sum << endl;
+    cout << "Контрольное значение f(x) = " << fx << endl;
+    cout << "Наименьшее количество слагаемых n = " << n << endl;
+    cout << "Итоговая сумма = " << sum << endl;
 
     return 0;
 }
