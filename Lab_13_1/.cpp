@@ -1,13 +1,12 @@
 #include <iostream>
 #include <cstring>
-#include <windows.h>
+#include <clocale>
 
 using namespace std;
 
 int main()
 {
-    SetConsoleOutputCP(CP_UTF8);
-    SetConsoleCP(1251);
+   setlocale(LC_ALL, "Russian");
 
     int n;
     cout << "Введите количество строк n (не более 12): ";
