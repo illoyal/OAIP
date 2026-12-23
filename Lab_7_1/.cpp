@@ -8,16 +8,22 @@ int main()
     setlocale(LC_ALL, "Russian");
 
     int k;
-    cout << "Введите k: ";
+    cout << "Введите натуральное число k (k >= 1): ";
     cin >> k;
+
+    if (k < 1)
+    {
+        cout << "Ошибка: верхний предел k должен быть не меньше 1!" << endl;
+        return 1;
+    }
 
     double S = 0.0;
     for (int i = 1; i <= k; i++)
     {
-        S = S + i + double(k) / (i + 2);
+        S += i + static_cast<double>(k) / (i + 2);
     }
 
-    cout << "S = " << S << endl;
+    cout << "Сумма S = " << S << endl;
 
     return 0;
 }
