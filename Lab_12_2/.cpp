@@ -13,9 +13,18 @@ int main()
     int n;
     double p;
     cout << "Введите размер массива n (от 1 до 10): ";
-    cin >> n;
+    if (!(cin >> n) || n < 1 || n > 10)
+    {
+        cout << "Ошибка: размер n должен быть от 1 до 10!" << endl;
+        return 1;
+    }
+
     cout << "Введите p (p >= 2): ";
-    cin >> p;
+    if (!(cin >> p) || p < 2.0)
+    {
+        cout << "Ошибка: значение p должно быть не меньше 2!" << endl;
+        return 1;
+    }
 
     double arr[10];
     double minVal = 0.5 * p;
@@ -24,12 +33,10 @@ int main()
     cout << "\nСформированный массив:\n";
     for (int i = 0; i < n; i++)
     {
-        // генерация дробного числа в заданном диапазоне
-        arr[i] = minVal + (double)rand() / RAND_MAX * (maxVal - minVal);
+        arr[i] = minVal + static_cast<double>(rand()) / RAND_MAX * (maxVal - minVal);
         cout << "[" << i << "] = " << arr[i] << endl;
     }
 
-    // ищем максимальный элемент
     double maxElem = arr[0];
     for (int i = 1; i < n; i++)
     {
@@ -43,16 +50,21 @@ int main()
     cout << "Индексы элементов меньше максимального: ";
 
     double prod = 1.0;
+    bool hasSmaller = false;
     for (int i = 0; i < n; i++)
     {
         if (arr[i] < maxElem)
         {
             cout << i << " ";
             prod *= arr[i];
+            hasSmaller = true;
         }
     }
 
-    cout << "\nПроизведение этих элементов: " << prod << endl;
+    if (hasSmaller)
+        cout << "\nПроизведение этих элементов: " << prod << endl;
+    else
+        cout << "\nЭлементов меньше максимального нет" << endl;
 
     return 0;
 }
