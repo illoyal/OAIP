@@ -1,5 +1,5 @@
 #include <iostream>
-#include <clocale>
+#include <windows.h>
 
 using namespace std;
 
@@ -16,7 +16,8 @@ void F(int N, int& First, int& Last)
 
 int main()
 {
-    setlocale(LC_ALL, "Russian");
+    SetConsoleCP(65001);
+    SetConsoleOutputCP(65001);
 
     int n, firstDigit, lastDigit;
     cout << "Введите натуральное число N (N > 0): ";
