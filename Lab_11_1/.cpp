@@ -1,7 +1,7 @@
 #include <iostream>
 #include <cmath>
 #include <iomanip>
-#include <windows.h>
+#include <clocale>
 
 using namespace std;
 
@@ -12,8 +12,7 @@ double f(double x)
 
 int main()
 {
-    SetConsoleOutputCP(CP_UTF8);
-    SetConsoleCP(CP_UTF8);
+    setlocale(LC_ALL, "Russian");
 
     double a, b, x;
     cout << "Введите a: ";
